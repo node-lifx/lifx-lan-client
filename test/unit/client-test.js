@@ -10,6 +10,9 @@ const sinon = require('sinon');
 describe('Client', () => {
   let client;
   let clock;
+  // Fake only the timers the client uses. Sinon 19 and later also fake
+  // process.nextTick by default, which stalls the dgram socket callbacks.
+  const fakedTimers = ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'];
   const getMsgQueueLength = (queueAddress) => {
     return client.getMessageQueue(queueAddress).length;
   };
@@ -429,7 +432,7 @@ describe('Client', () => {
 
   describe('message handler', () => {
     beforeEach(() => {
-      clock = sinon.useFakeTimers(Date.now());
+      clock = sinon.useFakeTimers({now: Date.now(), toFake: fakedTimers});
     });
 
     afterEach(() => {
@@ -551,7 +554,7 @@ describe('Client', () => {
 
   describe('sending process', () => {
     beforeEach(() => {
-      clock = sinon.useFakeTimers(Date.now());
+      clock = sinon.useFakeTimers({now: Date.now(), toFake: fakedTimers});
     });
 
     afterEach(() => {
