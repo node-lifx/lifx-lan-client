@@ -14,11 +14,10 @@
     "@typescript-eslint/eslint-plugin": "^8.32.1",
     "@typescript-eslint/parser": "^8.32.1",
     "chai": "^5.2.0",
-    "codecov": "^3.8.3",
     "eslint": "^8.57.1",
-    "mocha": "^11.1.0",
-    "nyc": "^17.1.0",
-    "sinon": "^13.0.2",
+    "mocha": "^12.0.3",
+    "nyc": "^18.0.0",
+    "sinon": "^22.1.0",
     "typescript": "^5.8.3"
   },
   "directories": {
@@ -50,12 +49,18 @@
     "pretest": "npm run lint",
     "unittest": "mocha || true",
     "unittest:bail": "mocha --bail || true",
-    "test": "nyc --reporter=lcov mocha",
-    "report-coverage": "codecov"
+    "test": "nyc --reporter=lcov mocha"
   },
   "mocha": {
     "ui": "bdd",
     "recursive": true,
     "spec": "test/unit/"
+  },
+  "overrides": {
+    "glob@>=9 <14.0.6": "^14.0.9",
+    "minimatch@>=7 <11.0.8": "^11.0.13",
+    "flat-cache": {
+      "rimraf": "^6.1.5"
+    }
   }
 }
