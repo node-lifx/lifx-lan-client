@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "eventemitter3": "^5.0.1",
-    "lodash": "^4.17.15"
+    "lodash": "^4.18.1"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.32.1",
